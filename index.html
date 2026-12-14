@@ -1023,6 +1023,9 @@
 #testimonials .review-avatar{width:54px!important;height:54px!important;flex:0 0 54px!important}
 @media(max-width:640px){#testimonials .review-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:12px;padding:20px!important}#testimonials .review-card-bottom{grid-column:1;grid-row:1;border-right:0!important;padding:0!important}#testimonials .review-card-top{grid-column:1;grid-row:2}#testimonials .review-copy{grid-column:1;grid-row:3}}
 #testimonials .review-verified{display:inline-block;vertical-align:-3px;margin-left:3px;flex-shrink:0}
+#testimonials .review-brand-nextdoor{width:36px!important;height:36px!important;object-fit:contain}
+#testimonials .review-card-top{align-items:center!important;min-height:36px!important}
+#testimonials .review-brand-logo:not(.review-brand-nextdoor){width:36px!important;height:36px!important}
 </style>
 </head>
 
@@ -2230,6 +2233,7 @@
 
                 <article class="review-card">
                   <div class="review-card-top review-rating-header">
+                    <img class="review-brand-logo" src="images/logo.webp" alt="Desert Forest Landscape logo" loading="lazy" decoding="async">
                     <span class="review-rating-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
                   </div>
                   <p class="review-copy">“It looks amazing!! You do outstanding work”</p>
@@ -2246,7 +2250,7 @@
                 <article class="review-card">
 
                   <div class="review-card-top review-rating-header">
-  <img class="review-brand-logo" src="icons/nextdoor.png" alt="Nextdoor logo" loading="lazy" decoding="async">
+  <img class="review-brand-logo review-brand-nextdoor" src="icons/nextdoor.png" alt="Nextdoor logo" loading="lazy" decoding="async">
   <span class="review-rating-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
 </div>
 
