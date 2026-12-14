@@ -1006,6 +1006,7 @@
       .service-seo-description { font-size: 0.9rem; line-height: 1.5; margin: 10px 0 12px; }
     </style>
 <link rel="stylesheet" href="/hiring.css?v=20261119-merge-1">
+<style id="static-review-grid">#testimonials .review-avatar-photo{object-fit:cover;object-position:center;display:block;overflow:hidden}#testimonials .review-avatar-mary{object-position:50% 35%}#testimonials .review-navigation{display:none!important}#testimonials .review-card[hidden]{display:flex!important}#testimonials .review-author-meta{min-width:0;overflow-wrap:anywhere}</style>
 </head>
 
 
@@ -2241,7 +2242,7 @@
 
                     <div class="review-author">
 
-                      <div class="review-avatar">P</div>
+                      <img class="review-avatar review-avatar-photo" src="images/review-philip.webp" alt="Philip Pinkus" loading="lazy" decoding="async">
 
 
 
@@ -2260,6 +2261,22 @@
                   </div>
 
                 </article>
+                <article class="review-card">
+                  <div class="review-card-top review-rating-header">
+                    <span class="review-rating-stars" aria-hidden="true" style="font-size:32px;line-height:1">“</span>
+                  </div>
+                  <p class="review-copy">It looks amazing!! You do outstanding work</p>
+                  <div class="review-card-bottom">
+                    <div class="review-author">
+                      <img class="review-avatar review-avatar-photo review-avatar-mary" src="images/review-mary-beth.webp" alt="Mary Beth Sewald" loading="lazy" decoding="async">
+                      <div class="review-author-meta">
+                        <strong>Mary Beth Sewald</strong>
+                        <span>President and CEO, Vegas Chamber</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
 
               </div>
 
@@ -2267,51 +2284,7 @@
 
 
 
-            <div class="review-navigation" aria-label="Review navigation">
-
-              <button
-
-                class="review-nav-button"
-
-                id="previousReview"
-
-                type="button"
-
-                aria-label="Previous reviews"
-
-              >
-
-                ←
-
-              </button>
-
-
-
-              <span class="review-page-status" id="reviewPageStatus"
-
-                >1 / 1</span
-
-              >
-
-
-
-              <button
-
-                class="review-nav-button"
-
-                id="nextReview"
-
-                type="button"
-
-                aria-label="Next reviews"
-
-              >
-
-                →
-
-              </button>
-
-            </div>
+            
 
           </div>
 
@@ -3206,137 +3179,7 @@
 
 
 
-    <script>
-
-      (() => {
-
-        const carousel = document.getElementById("reviewCarousel");
-
-        const previousButton = document.getElementById("previousReview");
-
-        const nextButton = document.getElementById("nextReview");
-
-        const pageStatus = document.getElementById("reviewPageStatus");
-
-
-
-        if (!carousel || !previousButton || !nextButton || !pageStatus) return;
-
-
-
-        let currentPage = 0;
-
-
-
-        function cardsPerPage() {
-
-          if (window.innerWidth <= 640) return 1;
-
-          if (window.innerWidth <= 900) return 2;
-
-          return 3;
-
-        }
-
-
-
-        function renderReviewPage() {
-
-          const cards = [...carousel.querySelectorAll(".review-card")];
-
-          const perPage = cardsPerPage();
-
-          const totalPages = Math.max(1, Math.ceil(cards.length / perPage));
-
-
-
-          if (currentPage >= totalPages) currentPage = totalPages - 1;
-
-          if (currentPage < 0) currentPage = 0;
-
-
-
-          const start = currentPage * perPage;
-
-          const end = start + perPage;
-
-
-
-          cards.forEach((card, index) => {
-
-            card.hidden = index < start || index >= end;
-
-          });
-
-
-
-          pageStatus.textContent = `${currentPage + 1} / ${totalPages}`;
-
-          previousButton.disabled = currentPage === 0;
-
-          nextButton.disabled = currentPage >= totalPages - 1;
-
-        }
-
-
-
-        previousButton.addEventListener("click", () => {
-
-          if (currentPage === 0) return;
-
-          currentPage -= 1;
-
-          renderReviewPage();
-
-        });
-
-
-
-        nextButton.addEventListener("click", () => {
-
-          const cards = [...carousel.querySelectorAll(".review-card")];
-
-          const totalPages = Math.max(
-
-            1,
-
-            Math.ceil(cards.length / cardsPerPage()),
-
-          );
-
-          if (currentPage >= totalPages - 1) return;
-
-          currentPage += 1;
-
-          renderReviewPage();
-
-        });
-
-
-
-        let resizeTimer;
-
-        window.addEventListener("resize", () => {
-
-          clearTimeout(resizeTimer);
-
-          resizeTimer = setTimeout(() => {
-
-            currentPage = 0;
-
-            renderReviewPage();
-
-          }, 120);
-
-        });
-
-
-
-        renderReviewPage();
-
-      })();
-
-    </script>
+    
 
 
 
