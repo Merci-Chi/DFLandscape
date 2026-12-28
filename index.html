@@ -3405,6 +3405,62 @@
   window.addEventListener('resize', inspect, {passive:true});
 })();
 </script>
+<!-- 2027 financing promotion -->
+<style>
+  #dfl-financing-popup {
+    box-sizing: border-box; position: fixed; inset: 0; margin: auto;
+    border: 0; padding: 0; background: #080808; color: white;
+    width: min(92vw, 520px); max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem); overflow: auto;
+    border-radius: 14px; box-shadow: 0 20px 70px rgba(0,0,0,.5);
+  }
+  #dfl-financing-popup::backdrop { background: rgba(0,0,0,.76); }
+  #dfl-financing-popup .dfl-promo-content { position: relative; }
+  #dfl-financing-popup img { display:block; width:100%; height:auto; max-height:calc(100vh - 2rem); max-height:calc(100dvh - 2rem); object-fit:contain; }
+  #dfl-financing-popup button {
+    position:absolute; z-index:1; top:8px; right:8px; width:44px; height:44px;
+    border-radius:50%; border:1px solid #fff; color:white; background:#222;
+    font: normal 28px/1 Arial,sans-serif; cursor:pointer;
+  }
+  #dfl-financing-popup button:focus-visible { outline: 3px solid #9ef83a; outline-offset: 3px; }
+  html.dfl-promo-open { overflow:hidden; }
+</style>
+<dialog id="dfl-financing-popup" aria-label="2027 in-house financing">
+  <div class="dfl-promo-content">
+    <button type="button" aria-label="Close financing flyer" autofocus>&times;</button>
+    <img src="/images/financing-2027.png" alt="Desert Forest Landscape: 2027 in-house financing, January 1–December 31, for paver installations, artificial turf, landscape renovations and irrigation upgrades. Ask about financing. Text 702-241-9668.">
+  </div>
+</dialog>
+<script>
+(() => {
+  const popup = document.getElementById('dfl-financing-popup');
+  const flyer = popup.querySelector('img');
+  const key = 'dfl-financing-popup-2027-dismissed';
+  const isReview = () => /^\/review\/?$/.test(location.pathname) ||
+    new URLSearchParams(location.search).has('review') ||
+    document.body.classList.contains('review-modal-open');
+  const isExpired = () => Date.now() >= Date.parse('2028-01-01T00:00:00-08:00');
+  let dismissed = false;
+  try { dismissed = !!sessionStorage.getItem(key); } catch (_) {}
+  const close = () => { if (popup.open) popup.close(); };
+  popup.querySelector('button').addEventListener('click', close);
+  popup.addEventListener('click', e => { if (e.target === popup) close(); });
+  popup.addEventListener('close', () => {
+    dismissed = true;
+    document.documentElement.classList.remove('dfl-promo-open');
+    try { sessionStorage.setItem(key,'1'); } catch (_) {}
+  });
+  const open = () => {
+    if (dismissed || isReview() || isExpired() || popup.open || !flyer.naturalWidth ||
+        typeof popup.showModal !== 'function') return;
+    popup.showModal();
+    document.documentElement.classList.add('dfl-promo-open');
+  };
+  if (flyer.complete) open();
+  else flyer.addEventListener('load', open, {once:true});
+  window.addEventListener('popstate', () => { if (isReview()) close(); });
+})();
+</script>
 </body>
 
 </html>
