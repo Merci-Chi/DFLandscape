@@ -1,0 +1,95 @@
+/* DFL 2027 financing flyer: fit the artwork, not its screenshot margins. */
+#dfl-financing-popup {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  width: min(calc(100vw - 28px), 620px, calc((100vh - 32px) * 0.7272727));
+  width: min(calc(100vw - 28px), 620px, calc((100dvh - 32px) * 0.7272727));
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+}
+#dfl-financing-popup::backdrop { background: rgba(0,0,0,.76); }
+#dfl-financing-popup .dfl-promo-content {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 880;
+  overflow: hidden;
+}
+#dfl-financing-popup img {
+  position: absolute;
+  top: -13.181818%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: initial;
+  display: block;
+  border: 0;
+  border-radius: 0;
+}
+#dfl-financing-popup .dfl-financing-close {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 50%;
+  color: white;
+  background: rgba(22,22,22,.85);
+  font: normal 26px/1 Arial,sans-serif;
+  cursor: pointer;
+}
+#dfl-financing-popup .dfl-financing-close:focus-visible,
+#dfl-financing-tab:focus-visible {
+  outline: 3px solid #d7b360;
+  outline-offset: 2px;
+}
+html.dfl-promo-open { overflow: hidden; }
+#dfl-financing-tab {
+  position: fixed;
+  right: 0;
+  top: calc(55% - 58px);
+  transform: translateY(-50%);
+  z-index: 2147483000;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 12px;
+  border: 1px solid #d7b360;
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  background: #123b2a;
+  color: #fff;
+  box-shadow: 0 8px 24px #0003;
+  font: 700 14px Inter,Arial,sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#dfl-financing-tab svg { width: 23px; height: 23px; flex: none; }
+#dfl-financing-tab[hidden], .review-modal-open #dfl-financing-tab { display: none !important; }
+@media (max-width: 600px) {
+  #dfl-financing-tab {
+    top: auto;
+    bottom: calc(26% + 52px);
+    transform: none;
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+  #dfl-financing-tab svg { width: 20px; height: 20px; }
+}
