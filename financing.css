@@ -1,95 +1,46 @@
-/* DFL 2027 financing flyer: fit the artwork, not its screenshot margins. */
+/* Compact specials chooser; display each flyer without its blank screenshot borders. */
 #dfl-financing-popup {
-  box-sizing: border-box;
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: #000;
-  color: #fff;
-  width: min(calc(100vw - 28px), 620px, calc((100vh - 32px) * 0.7272727));
-  width: min(calc(100vw - 28px), 620px, calc((100dvh - 32px) * 0.7272727));
-  max-width: none;
-  max-height: none;
-  overflow: hidden;
-  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+  box-sizing:border-box; position:fixed; inset:0; margin:auto; padding:0;
+  width:min(840px,calc(100vw - 24px)); max-width:none; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px);
+  overflow:auto; border:1px solid #d7b360; border-radius:18px;
+  background:#fbf8f1; color:#123b2a; box-shadow:0 20px 70px #0008; font:400 14px/1.4 Inter,Arial,sans-serif;
 }
-#dfl-financing-popup::backdrop { background: rgba(0,0,0,.76); }
-#dfl-financing-popup .dfl-promo-content {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 640 / 880;
-  overflow: hidden;
-}
-#dfl-financing-popup img {
-  position: absolute;
-  top: -13.181818%;
-  left: 0;
-  width: 100%;
-  height: auto;
-  max-width: none;
-  max-height: none;
-  object-fit: initial;
-  display: block;
-  border: 0;
-  border-radius: 0;
-}
-#dfl-financing-popup .dfl-financing-close {
-  box-sizing: border-box;
-  position: absolute;
-  z-index: 1;
-  top: 7px;
-  right: 7px;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid rgba(255,255,255,.85);
-  border-radius: 50%;
-  color: white;
-  background: rgba(22,22,22,.85);
-  font: normal 26px/1 Arial,sans-serif;
-  cursor: pointer;
-}
-#dfl-financing-popup .dfl-financing-close:focus-visible,
-#dfl-financing-tab:focus-visible {
-  outline: 3px solid #d7b360;
-  outline-offset: 2px;
-}
-html.dfl-promo-open { overflow: hidden; }
-#dfl-financing-tab {
-  position: fixed;
-  right: 0;
-  top: calc(55% - 58px);
-  transform: translateY(-50%);
-  z-index: 2147483000;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 13px 12px;
-  border: 1px solid #d7b360;
-  border-right: 0;
-  border-radius: 14px 0 0 14px;
-  background: #123b2a;
-  color: #fff;
-  box-shadow: 0 8px 24px #0003;
-  font: 700 14px Inter,Arial,sans-serif;
-  cursor: pointer;
-  white-space: nowrap;
-}
-#dfl-financing-tab svg { width: 23px; height: 23px; flex: none; }
-#dfl-financing-tab[hidden], .review-modal-open #dfl-financing-tab { display: none !important; }
-@media (max-width: 600px) {
-  #dfl-financing-tab {
-    top: auto;
-    bottom: calc(26% + 52px);
-    transform: none;
-    padding: 11px 9px;
-    font-size: 12px;
-  }
-  #dfl-financing-tab svg { width: 20px; height: 20px; }
+#dfl-financing-popup::backdrop {background:rgba(0,0,0,.70);}
+.dfl-specials-header {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid #dfd7c6;}
+.dfl-specials-kicker {font:800 10px/1.3 Inter,Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8a7234;margin:0 0 5px;}
+.dfl-specials-header h2 {margin:0;font:700 25px/1.12 Georgia,serif;color:#123b2a;}
+#dfl-financing-popup .dfl-financing-close,.dfl-prompt-close {flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#eae5d9;color:#123b2a;font:normal 26px/1 Arial,sans-serif;cursor:pointer;padding:0;}
+.dfl-specials-body {display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:16px;}
+.dfl-offer-list {display:flex;flex-direction:column;gap:9px;}
+.dfl-offer-list button {display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;cursor:pointer;box-sizing:border-box;width:100%;padding:14px 12px;background:#fff;color:#123b2a;border:1px solid #dfd7c6;border-radius:10px;font:inherit;}
+.dfl-offer-list button[aria-pressed="true"] {background:#123b2a;color:#fff;border-color:#d7b360;box-shadow:inset 3px 0 #d7b360;}
+.dfl-offer-list button strong {font-size:14px;line-height:1.2;}
+.dfl-offer-list button small {font-size:12px;line-height:1.3;opacity:.86;}
+.dfl-offer-preview {min-width:0;display:flex;justify-content:center;align-items:flex-start;background:#e9e5da;border-radius:10px;padding:8px;}
+#dfl-financing-popup .dfl-promo-content {position:relative;overflow:hidden;width:min(100%,540px,calc((100vh - 150px) * var(--flyer-ratio,.727)));width:min(100%,540px,calc((100dvh - 150px) * var(--flyer-ratio,.727)));aspect-ratio:640 / var(--crop-height,880);background:#000;}
+#dfl-financing-popup img {position:absolute;top:var(--crop-offset,-13.18%);left:0;width:100%;height:auto;max-width:none;max-height:none;object-fit:initial;display:block;border:0;border-radius:0;}
+html.dfl-promo-open {overflow:hidden;}
+#dfl-specials-tab {position:fixed;right:0;top:calc(55% - 58px);transform:translateY(-50%);z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;gap:9px;padding:13px 12px;border:1px solid #d7b360;border-right:0;border-radius:14px 0 0 14px;background:#123b2a;color:#fff;box-shadow:0 8px 24px #0003;font:700 14px Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap;}
+#dfl-specials-tab svg {width:23px;height:23px;flex:none;}
+#dfl-specials-prompt {position:fixed;right:18px;bottom:18px;z-index:2147483001;width:min(290px,calc(100vw - 36px));box-sizing:border-box;padding:18px 20px;border:1px solid #d7b360;border-radius:16px;background:#fbf8f1;color:#123b2a;box-shadow:0 12px 42px #0004;font:400 14px/1.4 Inter,Arial,sans-serif;}
+#dfl-specials-prompt .dfl-prompt-close {position:absolute;right:8px;top:8px;width:30px;height:30px;font-size:23px;}
+#dfl-specials-prompt .dfl-specials-kicker {padding-right:20px;}
+#dfl-specials-prompt h2 {margin:0 0 6px;font:700 24px/1.12 Georgia,serif;color:#123b2a;}
+#dfl-specials-prompt .dfl-prompt-copy {margin:0 0 12px;color:#476256;}
+.dfl-specials-view {display:inline-flex;gap:9px;align-items:center;border:0;border-radius:8px;padding:11px 15px;background:#123b2a;color:white;font:700 13px Inter,Arial,sans-serif;cursor:pointer;}
+#dfl-specials-tab[hidden],#dfl-specials-prompt[hidden],.review-modal-open #dfl-specials-tab,.review-modal-open #dfl-specials-prompt {display:none!important;}
+#dfl-financing-popup button:focus-visible,#dfl-specials-tab:focus-visible,#dfl-specials-prompt button:focus-visible {outline:3px solid #d7b360;outline-offset:2px;}
+@media(max-width:600px) {
+  #dfl-specials-tab {top:auto;bottom:calc(26% + 52px);transform:none;padding:11px 9px;font-size:12px;}
+  #dfl-specials-tab svg {width:20px;height:20px;}
+  #dfl-specials-prompt {right:12px;bottom:12px;width:min(275px,calc(100vw - 24px));padding:15px 16px;}
+  .dfl-specials-header {padding:12px;}
+  .dfl-specials-header h2 {font-size:20px;}
+  .dfl-specials-body {display:flex;flex-direction:column;gap:8px;padding:8px;}
+  .dfl-offer-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:5px;}
+  .dfl-offer-list button {padding:9px 7px;min-height:62px;}
+  .dfl-offer-list button strong {font-size:12px;}
+  .dfl-offer-list button small {font-size:10px;}
+  .dfl-offer-preview {padding:4px;}
+  #dfl-financing-popup .dfl-promo-content {width:min(100%,calc((100vh - 200px) * var(--flyer-ratio,.727)));width:min(100%,calc((100dvh - 200px) * var(--flyer-ratio,.727)));}
 }

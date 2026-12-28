@@ -17,7 +17,7 @@
     tab.addEventListener('click',()=>setOpen(panel.hidden,true));
     panel.querySelector('.dfl-hiring-close').addEventListener('click',()=>setOpen(false,true));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false,true);});
-    window.setTimeout(()=>{ if (!document.getElementById('dfl-financing-popup')?.open) setOpen(true); },5000);
+    window.setTimeout(()=>{ const specials = document.getElementById('dfl-specials-tab'); const home = location.pathname === '/' || location.pathname === '/index.html'; if (!(home && specials && !specials.hidden) && !document.getElementById('dfl-financing-popup')?.open) setOpen(true); },5000);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
