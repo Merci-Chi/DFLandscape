@@ -35,7 +35,10 @@
     frame.style.setProperty('--crop-height',offer.cropHeight);
     frame.style.setProperty('--crop-offset',(-100*offer.cropTop/offer.cropHeight)+'%');
     frame.style.setProperty('--flyer-ratio',640/offer.cropHeight);
-    flyer.src=offer.src; flyer.alt=offer.alt;
+    flyer.style.visibility='hidden'; flyer.alt=offer.alt;
+    flyer.onload=()=>{if(selected===offer.id && flyer.currentSrc.endsWith(offer.src))flyer.style.visibility='visible';};
+    flyer.src=offer.src;
+    if(flyer.complete && flyer.naturalWidth && flyer.currentSrc.endsWith(offer.src))flyer.style.visibility='visible';
     list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.offer===selected)));
   }
   function refreshOffers() {
